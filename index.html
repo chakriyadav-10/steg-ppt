@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steganography Project Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .slide {
+            background: white;
+            width: 90%;
+            max-width: 1000px;
+            height: 85vh;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 50px;
+            display: none;
+            flex-direction: column;
+            justify-content: flex-start;
+            animation: slideIn 0.5s ease-out;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide h1 {
+            font-size: 3em;
+            color: #667eea;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .slide h2 {
+            font-size: 2.2em;
+            color: #667eea;
+            margin-bottom: 20px;
+            border-bottom: 4px solid #764ba2;
+            padding-bottom: 10px;
+        }
+
+        .slide h3 {
+            font-size: 1.5em;
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .slide p, .slide li {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .slide ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .slide li {
+            padding-left: 40px;
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .slide li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #764ba2;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .team-info {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        .team-member {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            color: #333;
+            margin: 15px 0;
+            font-weight: 500;
+        }
+
+        .team-member .roll {
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card h4 {
+            color: #667eea;
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 1.1em;
+            margin-bottom: 0;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .controls button {
+            background: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .controls button:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .controls button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            font-weight: bold;
+            color: #667eea;
+            z-index: 1000;
+        }
+
+        .fullscreen-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+        }
+
+        .fullscreen-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .code-box {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .tech-stack {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .tech-item {
+            text-align: center;
+            font-size: 1.2em;
+            color: #667eea;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="slide-counter">
+            <span id="current-slide">1</span> / <span id="total-slides">10</span>
+        </div>
+
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <h1>🔒 Image Steganography</h1>
+            <p class="subtitle">Hiding Secrets in Plain Sight</p>
+            <div class="highlight-box">
+                <p style="text-align: center; font-size: 1.4em; margin: 0;">
+                    A Multimedia Forensics Mini Project<br>
+                    Using LSB Technique
+                </p>
+            </div>
+            <div class="team-info">
+                <h3 style="text-align: center; color: #667eea; margin-bottom: 25px;">Team Members</h3>
+                <div class="team-member">
+                    <span class="roll">2022BCY0017</span>
+                    <span>SAI MANOJ</span>
+                </div>
+                <div class="team-member">
+                    <span class="roll">2022BCY0023</span>
+                    <span>PRASHANTH REDDY</span>
+                </div>
+                <div class="team-member">
+                    <span class="roll">2022BCY0042</span>
+                    <span>RAHESH SARMA</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: What is Steganography -->
+        <div class="slide">
+            <h2>What is Steganography? 🤔</h2>
+            <div class="highlight-box">
+                <p><strong>Steganography</strong> is the practice of concealing secret messages within ordinary files (like images) without making visible changes.</p>
+            </div>
+            <ul>
+                <li><strong>Origin:</strong> From Greek words "steganos" (covered) and "graphein" (writing)</li>
+                <li><strong>Goal:</strong> Hide the existence of the message itself</li>
+                <li><strong>Difference from Encryption:</strong> Encryption scrambles data; steganography hides it</li>
+                <li><strong>Real-world Applications:</strong> Secure communications, watermarking, data integrity</li>
+            </ul>
+        </div>
+
+        <!-- Slide 3: Project Overview -->
+        <div class="slide">
+            <h2>Project Overview 📋</h2>
+            <p>A web-based application for hiding and extracting secret messages within images using LSB steganography.</p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🔒 Embed Messages</h4>
+                    <p>Hide secret text within images</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🔍 Extract Messages</h4>
+                    <p>Retrieve hidden messages from images</p>
+                </div>
+                <div class="feature-card">
+                    <h4>⚡ Client-Side</h4>
+                    <p>All processing in browser - no server uploads</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📱 Responsive</h4>
+                    <p>Works on all devices</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: LSB Technique -->
+        <div class="slide">
+            <h2>LSB Technique Explained 🔬</h2>
+            <h3>Least Significant Bit Steganography</h3>
+            <ul>
+                <li><strong>Concept:</strong> Modify the least significant bit of each pixel's RGB values</li>
+                <li><strong>Why LSB?</strong> Changing the last bit causes ±1 color change (invisible to humans)</li>
+                <li><strong>Example:</strong> RGB(255, 128, 64) → RGB(254, 129, 64)</li>
+                <li><strong>Capacity:</strong> Can hide 3 bits per pixel (one per RGB channel)</li>
+            </ul>
+            <div class="highlight-box">
+                <p><strong>Result:</strong> The modified image looks identical to the original, but contains hidden data!</p>
+            </div>
+        </div>
+
+        <!-- Slide 5: How It Works - Embedding -->
+        <div class="slide">
+            <h2>Embedding Process 📥</h2>
+            <ul style="list-style: none;">
+                <li><span class="step-number">1</span>User uploads a cover image (PNG/JPG)</li>
+                <li><span class="step-number">2</span>User enters the secret message</li>
+                <li><span class="step-number">3</span>Message is converted to binary format</li>
+                <li><span class="step-number">4</span>Binary data replaces LSBs of pixel RGB values</li>
+                <li><span class="step-number">5</span>End marker is added to identify message boundaries</li>
+                <li><span class="step-number">6</span>Modified "stego image" is generated for download</li>
+            </ul>
+        </div>
+
+        <!-- Slide 6: How It Works - Extraction -->
+        <div class="slide">
+            <h2>Extraction Process 📤</h2>
+            <ul style="list-style: none;">
+                <li><span class="step-number">1</span>User uploads the stego image</li>
+                <li><span class="step-number">2</span>Application reads LSBs from pixel RGB values</li>
+                <li><span class="step-number">3</span>Binary data is collected until end marker is found</li>
+                <li><span class="step-number">4</span>Binary is converted back to text</li>
+                <li><span class="step-number">5</span>Hidden message is displayed to user</li>
+            </ul>
+            <div class="highlight-box">
+                <p><strong>Note:</strong> Original image is not modified during extraction</p>
+            </div>
+        </div>
+
+        <!-- Slide 7: Key Features -->
+        <div class="slide">
+            <h2>Key Features ✨</h2>
+            <ul>
+                <li><strong>Real-time Image Preview:</strong> See uploaded images instantly</li>
+                <li><strong>Automatic Capacity Calculation:</strong> Know maximum message length before embedding</li>
+                <li><strong>Client-Side Processing:</strong> All operations happen in the browser for privacy</li>
+                <li><strong>No Server Storage:</strong> Images and messages never leave your device</li>
+                <li><strong>User-Friendly Interface:</strong> Simple and intuitive design</li>
+                <li><strong>Cross-Platform:</strong> Works on desktop and mobile browsers</li>
+            </ul>
+        </div>
+
+        <!-- Slide 8: Technology Stack -->
+        <div class="slide">
+            <h2>Technology Stack 💻</h2>
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <div style="font-size: 3em;">📄</div>
+                    HTML5
+                </div>
+                <div class="tech-item">
+                    <div style="font-size: 3em;">🎨</div>
+                    CSS3
+                </div>
+                <div class="tech-item">
+                    <div style="font-size: 3em;">⚡</div>
+                    JavaScript
+                </div>
+                <div class="tech-item">
+                    <div style="font-size: 3em;">🖼️</div>
+                    Canvas API
+                </div>
+            </div>
+            <div class="highlight-box" style="margin-top: 50px;">
+                <h3 style="color: #667eea; text-align: center;">Pure Web Technologies</h3>
+                <p style="text-align: center;">No frameworks or external dependencies required!</p>
+            </div>
+        </div>
+
+        <!-- Slide 9: Applications -->
+        <div class="slide">
+            <h2>Real-World Applications 🌍</h2>
+            <ul>
+                <li><strong>Secure Communication:</strong> Send confidential messages without detection</li>
+                <li><strong>Digital Watermarking:</strong> Protect copyright by embedding ownership data</li>
+                <li><strong>Data Integrity:</strong> Verify that images haven't been tampered with</li>
+                <li><strong>Covert Channels:</strong> Bypass firewalls and monitoring systems</li>
+                <li><strong>Forensics:</strong> Investigate hidden information in digital evidence</li>
+                <li><strong>Authentication:</strong> Embed verification codes in images</li>
+            </ul>
+        </div>
+
+        <!-- Slide 10: Conclusion -->
+        <div class="slide">
+            <h2>Conclusion & Future Scope 🚀</h2>
+            <h3>What We Achieved</h3>
+            <ul>
+                <li>Successfully implemented LSB steganography</li>
+                <li>Created an intuitive web-based interface</li>
+                <li>Ensured privacy with client-side processing</li>
+            </ul>
+            <h3>Future Enhancements</h3>
+            <ul>
+                <li>Support for audio and video steganography</li>
+                <li>Advanced encryption before embedding</li>
+                <li>Password protection for messages</li>
+                <li>Steganalysis detection resistance</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="prev-btn" onclick="prevSlide()">← Previous</button>
+        <button id="next-btn" onclick="nextSlide()">Next →</button>
+    </div>
+
+    <button class="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle Fullscreen">
+        <span id="fullscreen-icon">⛶</span>
+    </button>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('total-slides').textContent = totalSlides;
+        
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+            
+            document.getElementById('prev-btn').disabled = currentSlide === 0;
+            document.getElementById('next-btn').disabled = currentSlide === totalSlides - 1;
+        }
+        
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            }
+        }
+        
+        function prevSlide() {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        }
+        
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().then(() => {
+                    document.getElementById('fullscreen-icon').textContent = '⛶';
+                }).catch(err => {
+                    console.log('Error attempting to enable fullscreen:', err);
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen().then(() => {
+                        document.getElementById('fullscreen-icon').textContent = '⛶';
+                    });
+                }
+            }
+        }
+        
+        document.addEventListener('fullscreenchange', () => {
+            if (document.fullscreenElement) {
+                document.getElementById('fullscreen-icon').textContent = '⛶';
+            } else {
+                document.getElementById('fullscreen-icon').textContent = '⛶';
+            }
+        });
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+            if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+        });
+        
+        showSlide(0);
+    </script>
+</body>
+</html>
